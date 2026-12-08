@@ -6,7 +6,8 @@ author: shekswess
 date: 2026-06-15 00:00:00 +0800
 categories: [AI, LLM]
 tags: [OpenAI, Amazon Bedrock, GPT-5.5, Benchmarking, GSM8K, AWS, Latency]
-image: https://lokahq.github.io/tech-blog/blog/gpt/cover-banner-gpt.png
+image: "/assets/images/loka-covers/benchmarking-gpt-5-5-on-amazon-bedrock-vs-the-openai-api-the-engineering-walkthrough.webp"
+image_alt: "Identical blue tokens sit on two parallel test lanes beneath a gold timing arch."
 ---
 
 _**Original Source of the blog post: [Benchmarking GPT-5.5 on Amazon Bedrock vs. the OpenAI API: The Engineering Walkthrough](https://lokahq.github.io/tech-blog/benchmarking-gpt-5-5-on-amazon-bedrock-vs-the-openai-api-the-engineering-walkthrough/)**_

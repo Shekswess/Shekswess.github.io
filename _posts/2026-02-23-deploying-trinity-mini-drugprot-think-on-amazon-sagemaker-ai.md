@@ -6,7 +6,8 @@ author: shekswess
 date: 2026-02-23 00:00:00 +0800
 categories: [AI, LLM]
 tags: [Amazon SageMaker, AI, LLM, SDK v3, Deployment, Arcee, Trinity-Mini-DrugProt-Think]
-image: https://miro.medium.com/v2/resize:fit:1100/format:webp/1*hGTTkxr2NSYWjqvFpVBxAA.png
+image: "/assets/images/loka-covers/deploying-trinity-mini-drugprot-think-on-amazon-sagemaker-ai.webp"
+image_alt: "A blue bridge connects a small experimental platform to a stack of blue serving modules."
 ---
 
 

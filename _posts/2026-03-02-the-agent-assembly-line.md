@@ -17,7 +17,8 @@ tags:
     Evaluation,
     AWS,
   ]
-image: https://miro.medium.com/v2/resize:fit:1100/format:webp/1*xEcRIU_nbeSKahsPKix_kg.png
+image: "/assets/images/loka-covers/the-agent-assembly-line.webp"
+image_alt: "A blue ribbon takes shape through several stations and reaches a finished blue and teal cube."
 ---
 
 _**Original Source of the blog post: [The Agent Assembly Line](https://lokahq.github.io/tech-blog/the-agent-assembly-line/)**_

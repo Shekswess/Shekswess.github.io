@@ -1,0 +1,138 @@
+{
+  "retrieved_on": "2026-12-08",
+  "covers": [
+    {
+      "post": "_posts/2026-11-24-when-are-nims-faster.md",
+      "article": "https://techblog.loka.com/when-are-nims-faster/",
+      "image": "https://techblog.loka.com/optimized/blog/when-are-nims-faster.webp?v=6964af9a47cc207b",
+      "path": "/assets/images/loka-covers/when-are-nims-faster.webp",
+      "sha256": "9a81365232c8b155faf2205fa08d43fabe6cbcb70af4b3266578205730e72e40"
+    },
+    {
+      "post": "_posts/2026-10-13-celebrating-the-release-of-torchneuron.md",
+      "article": "https://techblog.loka.com/celebrating-the-release-of-torchneuron/",
+      "image": "https://techblog.loka.com/optimized/blog/celebrating-the-release-of-torchneuron.webp?v=c9e2718a6a3703fa",
+      "path": "/assets/images/loka-covers/celebrating-the-release-of-torchneuron.webp",
+      "sha256": "82da7bb7c0888bbe1b0f8185129814673b8fb9f6a356fa22da75965d5291da1d"
+    },
+    {
+      "post": "_posts/2026-08-18-scoring-42-million-protein-variants-a-day-on-aws-trainium2.md",
+      "article": "https://techblog.loka.com/esmc-trainium2/",
+      "image": "https://techblog.loka.com/optimized/blog/esmc-trainium2.webp?v=56df5550b161cfd4",
+      "path": "/assets/images/loka-covers/esmc-trainium2.webp",
+      "sha256": "399028e368120de8672bd05e3c6ed1486d32ec6032906c45606c7abe539833e6"
+    },
+    {
+      "post": "_posts/2026-07-17-grok-4-3-engineering-walkthrough.md",
+      "article": "https://techblog.loka.com/benchmarking-grok-4-3/",
+      "image": "https://techblog.loka.com/optimized/blog/benchmarking-grok-4-3.webp?v=c29d52db48041ad8",
+      "path": "/assets/images/loka-covers/benchmarking-grok-4-3.webp",
+      "sha256": "68a689d5d923d9513b3a16ef81b0807c9d4c0de04de45306d29b213a3104812e"
+    },
+    {
+      "post": "_posts/2026-07-17-the-many-paths-to-grok-4-3.md",
+      "article": "https://techblog.loka.com/grok-bedrock-xai/",
+      "image": "https://techblog.loka.com/optimized/blog/grok-bedrock-xai.webp?v=a44da4902fe7c030",
+      "path": "/assets/images/loka-covers/grok-bedrock-xai.webp",
+      "sha256": "ac14027f03f8ac3487b3575490a52a4723451251b54e384bb00176560a3f5c85"
+    },
+    {
+      "post": "_posts/2026-06-15-benchmarking-gpt-5-5-on-amazon-bedrock-vs-the-openai-api-the-engineering-walkthrough.md",
+      "article": "https://techblog.loka.com/benchmarking-gpt-5-5-on-amazon-bedrock-vs-the-openai-api-the-engineering-walkthrough/",
+      "image": "https://techblog.loka.com/optimized/blog/benchmarking-gpt-5-5-on-amazon-bedrock-vs-the-openai-api-the-engineering-walkthrough.webp?v=e7ad7fd5ea1bcceb",
+      "path": "/assets/images/loka-covers/benchmarking-gpt-5-5-on-amazon-bedrock-vs-the-openai-api-the-engineering-walkthrough.webp",
+      "sha256": "1eb0f3fc71355ec0c69b2dd4968f129a3c66a3c7483e77f12cdd0505d73118dc"
+    },
+    {
+      "post": "_posts/2026-06-15-how-loka-evaluates-and-builds-with-frontier-models-on-aws.md",
+      "article": "https://techblog.loka.com/openai-bedrock/",
+      "image": "https://techblog.loka.com/optimized/blog/openai-bedrock.webp?v=4d9b382cd81e537f",
+      "path": "/assets/images/loka-covers/openai-bedrock.webp",
+      "sha256": "b652c0dea55279ff8e08dc330607f0cd619fca80d6e66be9daa2d90598e0df0d"
+    },
+    {
+      "post": "_posts/2026-05-20-running-hugging-face-carbon-on-aws-trainium2-with-nxd-inference.md",
+      "article": "https://techblog.loka.com/carbon-trainium2/",
+      "image": "https://techblog.loka.com/optimized/blog/carbon-trainium2.webp?v=88bb883075cc72aa",
+      "path": "/assets/images/loka-covers/carbon-trainium2.webp",
+      "sha256": "2cca296243e47240304e819019ca145b2af24ee1d59f6ada6f5bc3b234aaa1e9"
+    },
+    {
+      "post": "_posts/2026-05-21-running-hugging-faces-carbon-on-aws-trainium2-with-nxd-inference.md",
+      "article": "https://techblog.loka.com/running-hugging-faces-carbon-on-aws-trainium2-with-nxd-inference/",
+      "image": "https://techblog.loka.com/optimized/blog/running-hugging-faces-carbon-on-aws-trainium2-with-nxd-inference.webp?v=dfa37425221e2094",
+      "path": "/assets/images/loka-covers/running-hugging-faces-carbon-on-aws-trainium2-with-nxd-inference.webp",
+      "sha256": "ff4db650385cc2f420ad07a7d306dabe6a19a16cd6a922832362dcb9d99b5ddb"
+    },
+    {
+      "post": "_posts/2026-03-02-the-agent-assembly-line.md",
+      "article": "https://techblog.loka.com/the-agent-assembly-line/",
+      "image": "https://techblog.loka.com/optimized/blog/the-agent-assembly-line.webp?v=e81c724dc344ef60",
+      "path": "/assets/images/loka-covers/the-agent-assembly-line.webp",
+      "sha256": "dbece831e27be7d8db199c4e5e9b513a43057b44bd0a8841f05bdf7012851d68"
+    },
+    {
+      "post": "_posts/2026-02-23-deploying-trinity-mini-drugprot-think-on-amazon-sagemaker-ai.md",
+      "article": "https://techblog.loka.com/deploying-trinity-mini-drugprot-think-on-amazon-sagemaker-ai/",
+      "image": "https://techblog.loka.com/optimized/blog/deploying-trinity-mini-drugprot-think-on-amazon-sagemaker-ai.webp?v=1bb0ed2c45186862",
+      "path": "/assets/images/loka-covers/deploying-trinity-mini-drugprot-think-on-amazon-sagemaker-ai.webp",
+      "sha256": "efb1f83ac41bb4b45a444235fae1f23dd91cbda9f05d0d91a8d375fb941ea2f8"
+    },
+    {
+      "post": "_posts/2026-02-23-post-training-an-open-moe-model-to-extract-drug-protein-relations-trinity-mini-drugprot-think.md",
+      "article": "https://techblog.loka.com/trinity-drugprot/",
+      "image": "https://techblog.loka.com/optimized/blog/trinity-drugprot.webp?v=da1ff341d400ba78",
+      "path": "/assets/images/loka-covers/trinity-drugprot.webp",
+      "sha256": "6a992aca5eb2f4d12b70f4dd939f81bad16d7d98c85c5287f6a5a94baf6d7aad"
+    },
+    {
+      "post": "_posts/2025-09-03-part-2-agentic-patterns-101.md",
+      "article": "https://techblog.loka.com/part-2-agentic-patterns-101-with-loka-strands-agents/",
+      "image": "https://techblog.loka.com/optimized/blog/part-2-agentic-patterns-101-with-loka-strands-agents.webp?v=3af608cc54a89b7a",
+      "path": "/assets/images/loka-covers/part-2-agentic-patterns-101-with-loka-strands-agents.webp",
+      "sha256": "9f49fed3f49af47654b1f325680b3a5a48c8fa41f9b646124fc5816c3bfda230"
+    },
+    {
+      "post": "_posts/2025-08-27-part-1-agentic-patterns-101.md",
+      "article": "https://techblog.loka.com/part-1-agentic-patterns-101-with-loka-strands-agents/",
+      "image": "https://techblog.loka.com/optimized/blog/part-1-agentic-patterns-101-with-loka-strands-agents.webp?v=c2bcff4bdfa0a26a",
+      "path": "/assets/images/loka-covers/part-1-agentic-patterns-101-with-loka-strands-agents.webp",
+      "sha256": "4784bea346fdacd506b91c3c876570b7f665c653d03a30ecf8ebd1d8fc2cc7e2"
+    },
+    {
+      "post": "_posts/2025-04-10-deepseek-benchmark.md",
+      "article": "https://techblog.loka.com/part-4-benchmarking-deepseek-cost-performance-and-business-use-cases-on-aws/",
+      "image": "https://techblog.loka.com/optimized/blog/part-4-benchmarking-deepseek-cost-performance-and-business-use-cases-on-aws.webp?v=51c0d09648df3008",
+      "path": "/assets/images/loka-covers/part-4-benchmarking-deepseek-cost-performance-and-business-use-cases-on-aws.webp",
+      "sha256": "9bc0c6c80d4a6682226e7e26c35ed6c7d87f5057f29ac2c52e7b4a4fecde41c1"
+    },
+    {
+      "post": "_posts/2025-02-20-part-2-deploying-distiled-deepseek-r1-models-on-amazon-sagemaker-ai.md",
+      "article": "https://techblog.loka.com/part-2-deploying-distiled-deepseek-r1-models-on-amazon-sagemaker-ai/",
+      "image": "https://techblog.loka.com/optimized/blog/part-2-deploying-distiled-deepseek-r1-models-on-amazon-sagemaker-ai.webp?v=637fd2432be95ee1",
+      "path": "/assets/images/loka-covers/part-2-deploying-distiled-deepseek-r1-models-on-amazon-sagemaker-ai.webp",
+      "sha256": "930407b9cce3dc93e1a27f8799e8ca2d2c721c5dfe07ffc9df4f578cd5e255a9"
+    },
+    {
+      "post": "_posts/2025-02-21-part-3-deploying-deepseek-r1-models-on-aws-designed-silicon-instances.md",
+      "article": "https://techblog.loka.com/part-3-deploying-deepseek-r1-models-on-aws-designed-silicon-instances/",
+      "image": "https://techblog.loka.com/optimized/blog/part-3-deploying-deepseek-r1-models-on-aws-designed-silicon-instances.webp?v=93b157cc066fd841",
+      "path": "/assets/images/loka-covers/part-3-deploying-deepseek-r1-models-on-aws-designed-silicon-instances.webp",
+      "sha256": "0b2dbe019c7903a8cf3a7789bfac8a83a2201abfee8d8575548b17f86c33d9db"
+    },
+    {
+      "post": "_posts/2025-02-17-part-1-deploying-distilled-deepseek-r1-models-on-amazon-bedrock.md",
+      "article": "https://techblog.loka.com/harnessing-open-source-ai-on-aws/",
+      "image": "https://techblog.loka.com/optimized/blog/harnessing-open-source-ai-on-aws.webp?v=6b4fa56d95de5531",
+      "path": "/assets/images/loka-covers/harnessing-open-source-ai-on-aws.webp",
+      "sha256": "14c3f9d714e380a1d17eb7dd575ac90f7271b75aaae55dba1fafa7d30fb9eb57"
+    },
+    {
+      "post": "_posts/2025-02-11-dive-into-deepseek.md",
+      "article": "https://techblog.loka.com/dive-into-deepseek/",
+      "image": "https://techblog.loka.com/optimized/blog/dive-into-deepseek.webp?v=08fc4715a8563463",
+      "path": "/assets/images/loka-covers/dive-into-deepseek.webp",
+      "sha256": "4e50da6db009b5d301a7de9022804b4f8b28e0f8149647db5dee69a0e2cc1f1d"
+    }
+  ]
+}

@@ -1,14 +1,54 @@
 <!DOCTYPE html>
-<html lang="{{ page.lang | default: "en" }}">
+<html lang="{{ page.lang | default: 'en' }}" data-appearance="{{ site.theme_config.appearance | default: 'light' }}">
   {%- include head.html -%}
-  <body class="layout-{{ page.layout | default: 'default' }}" a="{{ site.theme_config.appearance | default: "auto" }}">
-    <main class="page-content" aria-label="Content">
-      <div class="w">
-        <img src="https://avatars.githubusercontent.com/u/72557383?v=4" alt="Bojan Jakimovski" style="width:100px;height:100px;border-radius:50%;margin-bottom:10px;">
+  <body class="layout-{{ page.layout | default: 'default' }}">
+    <a class="skip-link" href="#content">Skip to content</a>
+    <div class="site-sheet">
+      <header class="site-masthead">
+        <a class="site-brand" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>
+          <img src="{{ '/logo.png' | relative_url }}" alt="" width="26" height="26">
+          {{ site.title | escape }}
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="{{ '/about.html' | relative_url }}">About</a>
+          <a href="{{ '/archive.html' | relative_url }}"{% if page.url == '/archive.html' %} aria-current="page"{% endif %}>Archive</a>
+          <a href="{{ '/privacy/' | relative_url }}">Privacy</a>
+          <a href="{{ '/api/' | relative_url }}">API</a>
+          <button class="theme-toggle" type="button" hidden>
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path class="theme-icon-moon" d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/>
+              <g class="theme-icon-sun">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+              </g>
+            </svg>
+          </button>
+        </nav>
+      </header>
+      <main id="content" class="page-content" tabindex="-1">
         {{ content }}
-        <a href="https://www.linkedin.com/in/bojan-jakimovski/">linkedin</a> <a href="https://x.com/Shekswess">x</a> <a href="https://github.com/Shekswess">github</a> <a href="https://huggingface.co/Shekswess">huggingface</a> <a href="https://www.researchgate.net/profile/Bojan-Jakimovski">researchgate</a> <a href="https://medium.com/@jakimovski_bojan">medium</a> <a href="mailto:jakimovski_bojan@outlook.com">email</a>
-      </div>
-    </main>
+      </main>
+      <footer id="profiles" class="site-footer">
+        <h2 id="profiles-heading">Profiles</h2>
+        <nav aria-labelledby="profiles-heading">
+          {% assign profile_icons = '/assets/icons/profiles.svg' | relative_url %}
+          {% for profile in site.data.profiles %}
+            <a href="{{ profile.url | escape }}">
+              <svg class="profile-icon" aria-hidden="true" focusable="false" width="13" height="13" fill="currentColor">
+                <use href="{{ profile_icons }}#{{ profile.icon }}"></use>
+              </svg>
+              {{ profile.title | escape }}
+            </a>
+          {% endfor %}
+          <a href="mailto:{{ site.email | escape }}">
+            <svg class="profile-icon" aria-hidden="true" focusable="false" width="13" height="13" fill="currentColor">
+              <use href="{{ profile_icons }}#email"></use>
+            </svg>
+            Email
+          </a>
+        </nav>
+      </footer>
+    </div>
 
     {%-if site.goat_counter and jekyll.environment == "production"-%}
       {%-include goat_counter.html-%}

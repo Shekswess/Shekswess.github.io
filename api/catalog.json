@@ -1,0 +1,29 @@
+---
+sitemap: false
+---
+{
+  "version": 1,
+  "posts": [
+    {%- for post in site.posts %}
+    {
+      "title": {{ post.title | strip | jsonify }},
+      "url": {{ post.url | absolute_url | jsonify }},
+      "canonical_url": {{ post.canonical_url | default: post.url | absolute_url | jsonify }},
+      "date": {{ post.date | date: '%Y-%m-%d' | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ],
+  {%- assign collections = 'open-source projects,talks,papers' | split: ',' %}
+  {%- for title in collections %}
+    {%- assign section = site.data.menu.entries | where: 'title', title | first %}
+    {%- assign key = title | replace: 'open-source projects', 'projects' %}
+  "{{ key }}": [
+    {%- for entry in section.entries %}
+    {
+      "title": {{ entry.title | jsonify }},
+      "url": {{ entry.url | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ]{% unless forloop.last %},{% endunless %}
+  {%- endfor %}
+}

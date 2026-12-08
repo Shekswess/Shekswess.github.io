@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="document" viewBox="0 0 24 24">
+    <path d="M5 3h9l5 5v13H5zM14 3v5h5M8 12h8m-8 4h8"/>
+  </symbol>
+  <symbol id="flask" viewBox="0 0 24 24">
+    <path d="M9 3h6m-5 0v6l-5 8a2.5 2.5 0 0 0 2 4h10a2.5 2.5 0 0 0 2-4l-5-8V3M7 14h10"/>
+  </symbol>
+  <symbol id="code" viewBox="0 0 24 24">
+    <path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>
+  </symbol>
+  <symbol id="microphone" viewBox="0 0 24 24">
+    <rect x="9" y="3" width="6" height="12" rx="3"/>
+    <path d="M5 11a7 7 0 1 0 14 0m-7 7v3m-3 0h6"/>
+  </symbol>
+  <symbol id="papers" viewBox="0 0 24 24">
+    <path d="M8 3h11v14H8zM5 7H4v14h11v-1M11 7h5m-5 4h5m-5 3h3"/>
+  </symbol>
+</svg>

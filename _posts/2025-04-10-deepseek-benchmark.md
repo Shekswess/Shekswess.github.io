@@ -6,7 +6,8 @@ author: shekswess
 date: 2025-04-10 00:00:00 +0800
 categories: [AI, LLM]
 tags: [DeepSeek, DeepSeek-R1, Generative AI, Large Language Models, LLMs, AI, Machine Learning, Open Source]
-image: https://miro.medium.com/v2/resize:fit:2800/format:webp/1*fU07cfa0bWqnr4oLJNpzKA.png
+image: "/assets/images/loka-covers/part-4-benchmarking-deepseek-cost-performance-and-business-use-cases-on-aws.webp"
+image_alt: "Three groups of geometric shapes rest on a blue balance beam with a gold fulcrum."
 ---
 
 _**Original Source of the blog post: [Part 4: Benchmarking DeepSeek Cost, Performance and Business Use Cases on AWS](https://lokahq.github.io/tech-blog/part-4-benchmarking-deepseek-cost-performance-and-business-use-cases-on-aws/)**_

@@ -6,7 +6,8 @@ author: shekswess
 date: 2025-02-11 00:00:00 +0800
 categories: [AI, LLM]
 tags: [DeepSeek, DeepSeek-R1, Generative AI, Large Language Models, LLMs, AI, Machine Learning, Open Source]
-image: https://cdn.prod.website-files.com/649228879157da0fb68c3bee/67ab9db15a2cb13713a99e1b_Deepseek%20Blog.png
+image: "/assets/images/loka-covers/dive-into-deepseek.webp"
+image_alt: "A blue path dips into a layered cobalt and teal recess toward a small gold marker."
 ---
 
 _**Original Source of the blog post: [Dive into DeepSeek](https://www.loka.com/blog/dive-into-deepseek)**_

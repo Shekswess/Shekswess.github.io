@@ -6,7 +6,8 @@ author: shekswess
 date: 2026-05-20 00:00:00 +0800
 categories: [AI, LLM]
 tags: [AWS Trainium2, NxD Inference, Neuron, Hugging Face, Carbon, Bio AI, Genomics]
-image: https://lokahq.github.io/tech-blog/blog/carbon/cover.png
+image: "/assets/images/loka-covers/carbon-trainium2.webp"
+image_alt: "A blue double-helix motif branches into three blue processor tiles."
 ---
 
 

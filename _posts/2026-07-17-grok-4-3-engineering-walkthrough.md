@@ -7,7 +7,8 @@ date: 2026-07-17 00:00:00 +0200
 permalink: /grok-4-3-engineering-walkthrough.html
 categories: [AI, LLM]
 tags: [xAI, Grok 4.3, Amazon Bedrock, Bedrock Mantle, Benchmarking, GSM8K, AWS]
-image: /assets/images/grok-benchmark/background.png
+image: "/assets/images/loka-covers/benchmarking-grok-4-3.webp"
+image_alt: "Two identical blue cubes sit in cobalt and teal testing frames, aligned by a gold line."
 source_title: "Benchmarking Grok 4.3 on Amazon Bedrock Mantle vs. the xAI API: The Engineering Walkthrough"
 source_url: "https://lokahq.github.io/tech-blog/benchmarking-grok-4-3/"
 source_authors: ["Nina Cvetkovska", "Bojan Jakimovski"]
