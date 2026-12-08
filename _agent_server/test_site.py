@@ -8,7 +8,7 @@ import xml.etree.ElementTree as ET
 from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 SITE = Path(os.environ.get("BLOG_SITE_DIR", Path(__file__).resolve().parents[1] / "_site"))
 
@@ -109,6 +109,21 @@ class GeneratedSiteTests(unittest.TestCase):
         self.assertTrue(person["description"].strip())
         self.assertIn("https://github.com/Shekswess", person["sameAs"])
         self.assertTrue(any(link.get("type") == "text/markdown" for link in self.home.links))
+
+    def test_pages_reference_the_stylesheet_for_this_build(self):
+        stylesheet_urls = []
+        for filename in ("index.html", "archive.html", "about.html"):
+            with self.subTest(filename=filename):
+                stylesheet_url, = (
+                    urlsplit(link["href"])
+                    for link in self.page(filename).links
+                    if link.get("rel") == "stylesheet" and urlsplit(link["href"]).path == "/assets/css/main.css"
+                )
+                version, = parse_qs(stylesheet_url.query)["v"]
+                self.assertRegex(version, r"^\d+$")
+                stylesheet_urls.append(stylesheet_url)
+        self.assertEqual(len(set(stylesheet_urls)), 1)
+        self.assertIn(".home-grid", (SITE / "assets/css/main.css").read_text(encoding="utf-8"))
 
     def test_markdown_variants_and_agent_guide(self):
         for filename, heading in (
