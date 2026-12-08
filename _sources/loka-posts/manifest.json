@@ -101,6 +101,40 @@
           "sha256": "decfc62e028790fe20e0062e9ec30d4ee34cbe5fe80886b10842d39fb34d756f"
         }
       ]
+    },
+    {
+      "url": "https://techblog.loka.com/when-are-nims-faster/",
+      "retrieved_on": "2026-12-08",
+      "snapshot": "when-are-nims-faster.html",
+      "snapshot_sha256": "5014bd750fbc04456a6180e694e87d702ca79b2cd532cbabc479d774c5b085a9",
+      "post": "_posts/2026-11-24-when-are-nims-faster.md",
+      "assets": [
+        {
+          "url": "https://techblog.loka.com/optimized/blog/when-are-nims-faster.webp?v=6964af9a47cc207b",
+          "path": "/assets/images/loka-covers/when-are-nims-faster.webp",
+          "sha256": "9a81365232c8b155faf2205fa08d43fabe6cbcb70af4b3266578205730e72e40"
+        },
+        {
+          "url": "https://techblog.loka.com/blog/when-are-nims-faster/protein-binder-workflow.gif",
+          "path": "/assets/images/when-are-nims-faster/protein-binder-workflow.gif",
+          "sha256": "7ae1b83e542f71eaf4862e21e33d0d7a3d3ce392f4e28589a9e3e8ed85249111"
+        },
+        {
+          "url": "https://techblog.loka.com/blog/when-are-nims-faster/protein-binder-workflow-still.webp",
+          "path": "/assets/images/when-are-nims-faster/protein-binder-workflow-still.webp",
+          "sha256": "497e6a2f8c35a146bb8ac101ff42f524e048c8a8b04df4d0789403eb9f94dbdc"
+        },
+        {
+          "url": "https://techblog.loka.com/blog/when-are-nims-faster/batched-nim-workflow.gif",
+          "path": "/assets/images/when-are-nims-faster/batched-nim-workflow.gif",
+          "sha256": "73933804af5f8294a8b755a76904335bdbad72dedf44012a908ede5dcf7faffa"
+        },
+        {
+          "url": "https://techblog.loka.com/blog/when-are-nims-faster/batched-nim-workflow-still.webp",
+          "path": "/assets/images/when-are-nims-faster/batched-nim-workflow-still.webp",
+          "sha256": "339b9aac48045c395225974ad52adb5e3ad38158963096c7adfcd3e9828c5e01"
+        }
+      ]
     }
   ]
 }

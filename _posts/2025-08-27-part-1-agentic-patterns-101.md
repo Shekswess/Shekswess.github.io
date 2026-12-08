@@ -17,7 +17,8 @@ tags:
     Machine Learning,
     Open Source,
   ]
-image: https://miro.medium.com/v2/resize:fit:1100/format:webp/1*6-WL3LSunbhXP-8QNFTD8A.png
+image: "/assets/images/loka-covers/part-1-agentic-patterns-101-with-loka-strands-agents.webp"
+image_alt: "A blue route splits into three parallel paths and rejoins at a gold junction."
 ---
 
 _**Original Source of the blog post: [Part 1: Agentic Patterns 101 with Loka & Strands-Agents](https://lokahq.github.io/tech-blog/part-1-agentic-patterns-101-with-loka-strands-agents/)**_

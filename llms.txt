@@ -1,0 +1,33 @@
+---
+sitemap: false
+---
+# {{ site.title }}
+
+> {{ site.description }}
+
+### When to use this site
+
+Use this site to find firsthand engineering write-ups on language-model training, evaluation, deployment, and inference on AWS accelerators. Use Papers for bibliographic citations and Talks for recordings. Check the original article, DOI, or repository before citing a benchmark, publication result, or code capability. A reported result applies to the model, hardware, and configuration in the cited source.
+
+To search the collection programmatically, send a GET request to the JSON catalog, filter the four collections by title, and follow the returned canonical source links. For background and a map of the site, read the Markdown homepage. Use the MCP tools on deployments that offer Streamable HTTP, as described in the MCP documentation.
+
+## Developer resources
+
+- [Blog API docs]({{ '/api/' | absolute_url }}): Public catalog fields and example requests.
+- [JSON catalog]({{ '/api/catalog.json' | absolute_url }}): Posts, projects, talks, and papers.
+- [Blog MCP server docs]({{ '/mcp/' | absolute_url }}): How to connect to an MCP-enabled deployment.
+- [Markdown homepage]({{ '/index.md' | absolute_url }}): Plain-text entry point.
+- [XML sitemap]({{ '/sitemap.xml' | absolute_url }}): Canonical URLs and modification dates.
+
+## Writing and research
+
+- [Posts]({{ '/archive.html' | absolute_url }}): Technical writing and engineering case studies.
+- [Papers]({{ '/papers.html' | absolute_url }}): Publications and links to bibliographic sources.
+- [Talks]({{ '/talks.html' | absolute_url }}): Recorded presentations.
+- [GitHub](https://github.com/Shekswess): Public projects and code.
+
+## Site information
+
+- [About]({{ '/about.html' | absolute_url }}): Author information and topics.
+- [Contact]({{ '/contact/' | absolute_url }}): Corrections and collaboration.
+- [Privacy]({{ '/privacy/' | absolute_url }}): Hosting, analytics, and browser storage.

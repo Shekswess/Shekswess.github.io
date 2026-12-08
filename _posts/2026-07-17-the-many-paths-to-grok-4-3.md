@@ -7,7 +7,8 @@ date: 2026-07-17 00:00:00 +0200
 permalink: /the-many-paths-to-grok-4-3.html
 categories: [AI, LLM]
 tags: [xAI, Grok 4.3, Amazon Bedrock, Bedrock Mantle, Benchmarking, AWS]
-image: /assets/images/grok-benchmark/background.png
+image: "/assets/images/loka-covers/grok-bedrock-xai.webp"
+image_alt: "A stepped blue viaduct and a curved teal bridge meet at a single folded cobalt form."
 source_title: "The Many Paths to Grok 4.3"
 source_url: "https://lokahq.github.io/tech-blog/grok-bedrock-xai/"
 source_authors: ["Nina Cvetkovska", "Bojan Jakimovski"]

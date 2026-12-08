@@ -7,15 +7,16 @@ date: "2026-10-13 00:00:00 +0000"
 permalink: "/celebrating-the-release-of-torchneuron.html"
 categories: ["AWS", "PyTorch"]
 tags: ["TorchNeuron", "AWS Trainium", "PyTorch", "Annapurna Labs"]
-image: "/assets/images/celebrating-the-release-of-torchneuron/celebrating-the-release-of-torchneuron.webp"
+image: "/assets/images/loka-covers/celebrating-the-release-of-torchneuron.webp"
+image_alt: "A blue ribbon folds into a cobalt processor through a gold contact, and fine traces extend from the chip."
 source_title: "Celebrating the release of TorchNeuron"
-source_url: "https://lokahq.github.io/tech-blog/celebrating-the-release-of-torchneuron/"
+source_url: "https://techblog.loka.com/celebrating-the-release-of-torchneuron/"
 source_authors: ["Bojan Jakimovski"]
 ---
 
-_**Original Source of the blog post: [Celebrating the release of TorchNeuron](https://lokahq.github.io/tech-blog/celebrating-the-release-of-torchneuron/)**_
+_**Original Source of the blog post: [Celebrating the release of TorchNeuron](https://techblog.loka.com/celebrating-the-release-of-torchneuron/)**_
 
-![TorchNeuron: Native PyTorch on AWS Silicon. An orange PyTorch emblem floats above a stylized blue chip labeled AWS Silicon, connected by blue and yellow circuit traces on a deep navy background.](/assets/images/celebrating-the-release-of-torchneuron/celebrating-the-release-of-torchneuron.webp)
+_**Blog was written by me for Loka Tech Blog**_
 
 TorchNeuron is here, and we’re excited about what we can build with it. At Loka, we’re already bringing its native PyTorch workflow into our research and client work. Our journey on AWS Silicon started with real customer workloads and took us through custom kernels, applied research, and conversations with Annapurna Labs about the tools we wanted to use. A native PyTorch backend was high on that list, and now it’s finally here.
 

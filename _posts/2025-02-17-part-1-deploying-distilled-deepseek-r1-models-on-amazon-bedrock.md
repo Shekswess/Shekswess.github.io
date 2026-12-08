@@ -6,7 +6,8 @@ author: shekswess
 date: 2025-02-11 00:00:00 +0800
 categories: [AI, LLM]
 tags: [DeepSeek, DeepSeek-R1, Generative AI, Large Language Models, LLMs, AI, Machine Learning, Open Source]
-image: https://miro.medium.com/v2/resize:fit:2800/format:webp/1*ZipoYVSKO1CqVk8_bI2SYg.png
+image: "/assets/images/loka-covers/harnessing-open-source-ai-on-aws.webp"
+image_alt: "A folded cobalt tile aligns with a gold contact inside a blue cloud-shaped cradle."
 ---
 
 _**Original Source of the blog post: [Part 1: Deploying Distilled DeepSeek-R1 Models on Amazon Bedrock](https://lokahq.github.io/tech-blog/harnessing-open-source-ai-on-aws/)**_

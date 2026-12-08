@@ -6,7 +6,8 @@ author: shekswess
 date: 2025-02-21 00:00:00 +0800
 categories: [AI, LLM]
 tags: [DeepSeek, DeepSeek-R1, Generative AI, Large Language Models, LLMs, AI, Machine Learning, Open Source]
-image: https://miro.medium.com/v2/resize:fit:2800/format:webp/1*0lr_BYOYcsuXOa2N-ZZNoA.png
+image: "/assets/images/loka-covers/part-3-deploying-deepseek-r1-models-on-aws-designed-silicon-instances.webp"
+image_alt: "An angular blue and ivory fold sits in the gold-lined center of a blue processor chip."
 ---
 
 _**Original Source of the blog post: [Part 3: Deploying DeepSeek-R1 Models on AWS- designed Silicon Instances](https://lokahq.github.io/tech-blog/part-3-deploying-deepseek-r1-models-on-aws-designed-silicon-instances/)**_

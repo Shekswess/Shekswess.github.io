@@ -2,8 +2,10 @@
 layout: default
 ---
 
-{%-include back_link.html-%}
-
-<h1>{{ page.title }}</h1>
-
-{{ content }}
+<header class="page-heading">
+  <div class="heading-strip">{% include back_link.html %}</div>
+  <h1>{{ page.title | escape }}</h1>
+</header>
+<div class="post-content">
+  {{ content }}
+</div>

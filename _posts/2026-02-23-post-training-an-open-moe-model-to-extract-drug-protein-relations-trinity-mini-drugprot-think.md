@@ -6,7 +6,8 @@ author: shekswess
 date: 2026-02-23 00:00:00 +0800
 categories: [AI, LLM]
 tags: [RLVR, GRPO, LoRA, Trinity Mini, DrugProt, Open Weight Models, SageMaker]
-image: https://raw.githubusercontent.com/LokaHQ/Trinity-Mini-DrugProt-Think/main/assets/logo.png
+image: "/assets/images/loka-covers/trinity-drugprot.webp"
+image_alt: "A thin gold line connects two marked fragments in separate stacks of printed sheets."
 ---
 
 

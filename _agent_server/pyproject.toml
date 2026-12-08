@@ -1,0 +1,10 @@
+[project]
+name = "shekswess-blog-server"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp==2.3.0",
+    "starlette>=1,<2",
+    "uvicorn>=0.46,<1",
+    "werkzeug>=3.1,<4",
+]

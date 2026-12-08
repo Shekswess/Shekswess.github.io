@@ -2,16 +2,25 @@
 layout: default
 ---
 
-{%-include back_link.html-%}
-
 <article{% if page.center_captions %} class="center-captions"{% endif %}>
+  <header class="page-heading">
+    <div class="heading-strip">
+      {% include back_link.html %}
+      {% unless page.hide_post_header %}
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: site.theme_config.date_format }}</time>
+      {% endunless %}
+    </div>
+    {% unless page.hide_post_header %}
+      <h1>{{ page.title | escape }}</h1>
+    {% endunless %}
+  </header>
   {% unless page.hide_post_header %}
-    <p class="post-meta">
-      <time datetime="{{ page.date }}">{{ page.date | date: site.theme_config.date_format }}</time>
-    </p>
-
-    <h1>{{ page.title }}</h1>
+    {% if page.image and page.image_alt %}
+      <img class="post-cover" src="{{ page.image | relative_url | escape }}" alt="{{ page.image_alt | escape }}" width="1600" height="900" decoding="async">
+    {% endif %}
   {% endunless %}
 
-  {{ content }}
+  <div class="post-content">
+    {{ content }}
+  </div>
 </article>

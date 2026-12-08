@@ -1,0 +1,10 @@
+---
+permalink: /404.md
+sitemap: false
+---
+# Page not found
+
+The page you requested could not be found. It may have moved, or the address may have been entered incorrectly.
+
+- [Sitemap]({{ '/sitemap.xml' | absolute_url }})
+- [Guide for AI agents]({{ '/llms.txt' | absolute_url }})

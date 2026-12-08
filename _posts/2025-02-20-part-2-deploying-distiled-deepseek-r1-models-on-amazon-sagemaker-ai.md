@@ -6,7 +6,8 @@ author: shekswess
 date: 2025-02-20 00:00:00 +0800
 categories: [AI, LLM]
 tags: [DeepSeek, DeepSeek-R1, Generative AI, Large Language Models, LLMs, AI, Machine Learning, Open Source]
-image: https://miro.medium.com/v2/resize:fit:2800/format:webp/1*qkEIPaOidMZgOenqZ5K9FA.png
+image: "/assets/images/loka-covers/part-2-deploying-distiled-deepseek-r1-models-on-amazon-sagemaker-ai.webp"
+image_alt: "Successively smaller folded blue shapes travel down a blue guide into a layered serving block."
 ---
 
 

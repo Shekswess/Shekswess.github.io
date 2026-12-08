@@ -6,7 +6,8 @@ author: shekswess
 date: 2026-08-18 00:00:00 +0800
 categories: [AI]
 tags: [AWS Trainium2, Neuron, PyTorch, ESMC, Hugging Face, Protein Language Models, Bio AI]
-image: /assets/images/esmc-neuronx/cover.jpg
+image: "/assets/images/loka-covers/esmc-trainium2.webp"
+image_alt: "A cobalt processor fans out to blue and teal protein ribbon shapes on an ivory background."
 canonical_url: https://lokahq.github.io/tech-blog/esmc-trainium2/
 source_title: "Scoring 42 Million Protein Variants a Day on AWS Trainium2"
 source_url: "https://lokahq.github.io/tech-blog/esmc-trainium2/"

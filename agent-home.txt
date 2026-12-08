@@ -1,0 +1,50 @@
+---
+permalink: /index.md
+sitemap: false
+---
+# {{ site.title }}
+
+{{ site.description }}
+
+{% assign about = site.data.menu.entries | where: 'title', 'about' | first -%}
+## About
+
+{% for item in about.entries -%}
+- {{ item.title | strip_html }}
+{% endfor %}
+{% assign post_section = site.data.menu.entries | where: 'title', 'posts' | first -%}
+## Posts
+
+{% for post in site.posts limit: post_section.post_list.limit -%}
+- [{{ post.title | strip }}]({{ post.url | absolute_url }})
+{% endfor -%}
+- [All posts]({{ '/archive.html' | absolute_url }})
+
+{% assign sections = 'research interests,open-source projects,talks,papers' | split: ',' -%}
+{% for title in sections -%}
+{% assign section = site.data.menu.entries | where: 'title', title | first -%}
+## {{ section.title | capitalize }}
+
+{% for item in section.entries limit: section.limit -%}
+{% if item.url -%}
+- [{{ item.title }}]({{ item.url }})
+{% else -%}
+- {{ item.title }}
+{% endif -%}
+{% endfor -%}
+{% if section.all_url -%}
+- [All {{ section.title }}]({{ section.all_url | absolute_url }})
+{% endif %}
+{% endfor -%}
+## Site information
+
+- [Open-source repositories](https://github.com/Shekswess)
+- [About]({{ '/about.html' | absolute_url }})
+- [Contact]({{ '/contact/' | absolute_url }})
+- [Privacy]({{ '/privacy/' | absolute_url }})
+
+## Developer resources
+
+- [Blog API documentation]({{ '/api/' | absolute_url }})
+- [Guide for AI agents]({{ '/llms.txt' | absolute_url }})
+- [Sitemap]({{ '/sitemap.xml' | absolute_url }})

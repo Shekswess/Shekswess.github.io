@@ -6,7 +6,8 @@ author: shekswess
 date: 2026-06-15 00:00:00 +0800
 categories: [AI, LLM]
 tags: [OpenAI, Amazon Bedrock, GPT-5.5, Codex, AWS, Benchmarking, Agentic AI]
-image: https://lokahq.github.io/tech-blog/blog/gpt/cover-banner-gpt.png
+image: "/assets/images/loka-covers/openai-bedrock.webp"
+image_alt: "A shared blue path branches to two enclosures, one holding a pulse curve and the other holding a stack of discs."
 source_title: "How Loka Evaluates and Builds with Frontier Models on AWS"
 source_url: "https://lokahq.github.io/tech-blog/openai-bedrock/"
 source_authors: ["Petar Kalinovski", "Bojan Jakimovski"]

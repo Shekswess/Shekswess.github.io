@@ -2,8 +2,16 @@
 layout: default
 ---
 
-{%-include back_link.html-%}
+<header class="page-heading">
+  <div class="heading-strip">{% include back_link.html %}</div>
+  <h1>{{ page.title | escape }}</h1>
+</header>
 
-<h1>{{ page.title }}</h1>
-
-{%-include post_list.html category=page.which_category-%}
+{% if page.menu_section %}
+  {% assign section = site.data.menu.entries | where: 'title', page.menu_section | first %}
+  <div class="archive-list">
+    {% include menu_item.html collection=section.entries %}
+  </div>
+{% else %}
+  {% include post_list.html category=page.which_category %}
+{% endif %}

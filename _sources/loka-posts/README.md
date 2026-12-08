@@ -1,9 +1,10 @@
 # Loka article imports
 
-Full-page HTML snapshots retrieved on 2026-10-26 are kept here for provenance.
+Full-page HTML snapshots are kept here for provenance: two retrieved on
+2026-10-26 and one on 2026-12-08, the date recorded on that entry.
 Jekyll excludes this underscore-prefixed directory from the published site.
 `manifest.json` records the canonical URLs, snapshot SHA-256 hashes, destination
-posts, and the original URLs and SHA-256 hashes of all 17 downloaded assets.
+posts, and the original URLs and SHA-256 hashes of all 22 downloaded assets.
 The posts are maintained as Markdown in `_posts/`.
 
 ## Extraction
@@ -53,9 +54,41 @@ JEKYLL_ENV=production bundle exec jekyll build --destination /tmp/personal-blog-
 python3 -m http.server 8765 --bind 127.0.0.1 --directory /tmp/personal-blog-preview
 ```
 
-Open `/celebrating-the-release-of-torchneuron.html` and
-`/agentcore-memory-is-all-you-need.html`. The homepage, archive, and feed pick
-up both posts automatically. The import was checked for source-paragraph
+Open `/celebrating-the-release-of-torchneuron.html`,
+`/agentcore-memory-is-all-you-need.html` and `/when-are-nims-faster.html`. The
+homepage, archive, and feed pick up the posts automatically. The import was checked for source-paragraph
 coverage, local image and link targets, citation anchors, asset hashes, and
 exclusion of `_sources/` from the output. Desktop and mobile previews were
 inspected in the browser.
+
+## December 2026 cover refresh
+
+[`covers.json`](covers.json) maps the personal posts to their Loka articles
+and cover images. The WebP files under `assets/images/loka-covers/` are the
+1600 × 900 covers served in the article headers on December 8, 2026.
+The October snapshots and assets recorded in `manifest.json` are retained for
+provenance.
+
+## When Are NIMs Faster?
+
+The [personal post](../../_posts/2026-11-24-when-are-nims-faster.md) is a
+full import of the [published Loka article](https://techblog.loka.com/when-are-nims-faster/)
+from the `when-are-nims-faster.html` snapshot taken on 2026-12-08. Select
+`article.content`, as for the other technical-blog page. The prose, headings,
+tables, figure captions and all 20 references are reproduced verbatim, including
+the subtitle from the page header. The cover source and hash are also recorded
+in [`covers.json`](covers.json), and the four article assets under
+`assets/images/when-are-nims-faster/` are the published GIF animations and their
+static WebP posters, unchanged. Presentation changes:
+
+- Drop the site chrome: the table of contents, heading-anchor widgets, the sort
+  and unit `<select>` controls and the figure-zoom dialogs with their scripts.
+- Keep both animated figures as `<picture>` elements that serve the GIF when
+  `prefers-reduced-motion` is not set and the still WebP otherwise, each linking
+  to the full-size GIF, matching the TorchNeuron import.
+- Rebuild the article's four bar figures with native `<meter>` and CSS track
+  elements styled in `assets/css/main.scss`, keeping the source values, labels
+  and captions and stating each chart's scale in the caption, since the scale
+  axis is not reproduced.
+- Keep the stage-time figure as a table with inline bars, and the traffic and
+  cost table inside its `<details>` disclosure.

@@ -6,7 +6,8 @@ author: shekswess
 date: 2026-05-21 00:00:00 +0800
 categories: [AI, LLM]
 tags: [AWS Trainium2, NxD Inference, Neuron, Hugging Face, Carbon, Bio AI, Genomics]
-image: https://lokahq.github.io/tech-blog/blog/carbon/cover.png
+image: "/assets/images/loka-covers/running-hugging-faces-carbon-on-aws-trainium2-with-nxd-inference.webp"
+image_alt: "A twisting blue and teal ribbon threads through three upright blue plates into a layered block."
 ---
 
 

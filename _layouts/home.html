@@ -1,13 +1,55 @@
 ---
 layout: default
 ---
-<header>
-  <h1>{{ site.title }}</h1>
-  {%-if site.theme_config.show_description-%}
-    <p>{{ site.description }}</p>
-  {%-endif-%}
+{% assign about = site.data.menu.entries | where: 'title', 'about' | first %}
+<header class="home-hero">
+  <div class="profile-identity">
+    <img class="profile-portrait" src="https://avatars.githubusercontent.com/u/72557383?v=4" alt="Portrait of {{ site.title | escape }}" width="64" height="64">
+    <div>
+      <h1 class="home-title">{{ site.title | escape }}</h1>
+      {% if site.theme_config.show_description and site.description %}
+        <p class="home-description">{{ site.description }}</p>
+      {% endif %}
+    </div>
+  </div>
+  {% if about %}
+    <section class="profile-panel" aria-labelledby="about">
+      <h2 id="about">{{ about.title }}</h2>
+      {% include menu_item.html collection=about.entries %}
+    </section>
+  {% endif %}
 </header>
 
-{%-include menu_item.html collection=site.data.menu.entries-%}
+{% assign section_icons = '/assets/icons/sections.svg' | relative_url %}
+<div class="home-grid">
+  {% for section in site.data.menu.entries %}
+    {% unless section.title == 'about' %}
+      {% assign section_id = section.title | slugify %}
+      <section class="home-panel{% if section.post_list %} home-panel-posts{% elsif section_id == 'research-interests' %} home-panel-interests{% elsif section.limit %} home-panel-preview{% endif %}" aria-labelledby="{{ section_id }}">
+        <header class="panel-heading">
+          <h2 id="{{ section_id }}">
+            {% if section.icon %}
+              <svg class="panel-icon" aria-hidden="true" focusable="false" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <use href="{{ section_icons }}#{{ section.icon }}"></use>
+              </svg>
+            {% endif %}
+            {{ section.title }}
+          </h2>
+          {% if section.all_url %}
+            <a class="panel-heading-action" href="{{ section.all_url | relative_url }}">All {{ section.title }} <span aria-hidden="true">→</span></a>
+          {% endif %}
+        </header>
+        {% if section.post_list %}
+          {%- include post_list.html
+            category=section.post_list.category
+            limit=section.post_list.limit
+          -%}
+        {% elsif section.entries %}
+          {% include menu_item.html collection=section.entries limit=section.limit %}
+        {% endif %}
+      </section>
+    {% endunless %}
+  {% endfor %}
+</div>
 
 {{ content }}

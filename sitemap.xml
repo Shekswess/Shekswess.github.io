@@ -1,0 +1,23 @@
+---
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {%- assign entries = site.pages | concat: site.posts | sort: 'url' -%}
+  {%- for entry in entries %}
+    {%- assign url = entry.url | absolute_url -%}
+    {%- assign canonical = entry.canonical_url | default: url -%}
+    {%- if entry.layout and entry.sitemap != false and canonical == url %}
+  <url>
+    <loc>{{ url | xml_escape }}</loc>
+    {%- assign modified = entry.last_modified_at | default: entry.date %}
+    {%- if entry.url == '/archive' or entry.url == '/archive.html' %}
+      {%- assign modified = site.posts.first.date %}
+    {%- endif %}
+    {%- if modified %}
+    <lastmod>{{ modified | date: '%Y-%m-%d' }}</lastmod>
+    {%- endif %}
+  </url>
+    {%- endif %}
+  {%- endfor %}
+</urlset>
