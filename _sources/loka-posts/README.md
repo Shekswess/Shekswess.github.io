@@ -1,7 +1,8 @@
 # Loka article imports
 
 Full-page HTML snapshots are kept here for provenance: two retrieved on
-2026-10-26 and one on 2026-12-08, the date recorded on that entry.
+2026-10-26, one on 2026-12-08 and one on 2026-12-12, with the date recorded on
+each later entry.
 Jekyll excludes this underscore-prefixed directory from the published site.
 `manifest.json` records the canonical URLs, snapshot SHA-256 hashes, destination
 posts, and the original URLs and SHA-256 hashes of all 22 downloaded assets.
@@ -55,7 +56,8 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory /tmp/personal-blog-prev
 ```
 
 Open `/celebrating-the-release-of-torchneuron.html`,
-`/agentcore-memory-is-all-you-need.html` and `/when-are-nims-faster.html`. The
+`/agentcore-memory-is-all-you-need.html`, `/when-are-nims-faster.html` and
+`/four-hours-to-frontier.html`. The
 homepage, archive, and feed pick up the posts automatically. The import was checked for source-paragraph
 coverage, local image and link targets, citation anchors, asset hashes, and
 exclusion of `_sources/` from the output. Desktop and mobile previews were
@@ -92,3 +94,65 @@ static WebP posters, unchanged. Presentation changes:
   axis is not reproduced.
 - Keep the stage-time figure as a table with inline bars, and the traffic and
   cost table inside its `<details>` disclosure.
+
+## Four Hours to Frontier
+
+The [personal post](../../_posts/2026-12-10-four-hours-to-frontier.md) is a full
+import of the [published Loka technical report](https://techblog.loka.com/trainium-frontier-challenge/)
+from the `trainium-frontier-challenge.html` snapshot taken on 2026-12-12. Select
+`article.content`, as for the other technical-blog pages. The prose, headings,
+tables, figure captions, inline citation markers and all 25 references are
+reproduced verbatim, including the subtitle and abstract from the page header.
+The twelve figures are the published ones, markup and behaviour included, not
+rebuilt stand-ins: the ten CSS/SVG research plates, the two canvas charts and
+the embedded experiment workspace all work here as they do on the Loka page.
+A coverage check compares every source `p/li/h2/h3/td/th/figcaption/summary/
+option/legend/label/desc/title/text/output` string against the built page;
+1,523 strings matched with none missing.
+
+Because the figures are the published markup, their styles and scripts come
+with them:
+
+- [`assets/css/trainium-frontier.css`](../../assets/css/trainium-frontier.css)
+  is the article's own stylesheet, vendored from
+  `/_astro/trainium-frontier-challenge.DZhZXfQq.css`. The markup keeps its
+  `data-astro-cid-*` attributes because that build output selects on them; the
+  two must stay in step.
+- [`assets/js/trainium-frontier.js`](../../assets/js/trainium-frontier.js) holds
+  the four inline module scripts from the page, each wrapped in a guard that
+  returns when its plate is absent.
+- The four canvas figures are drawn by Chart.js. Loka's own chart bundle hard-codes
+  its palette, so instead [`assets/js/lib/chart.umd.js`](../../assets/js/lib/chart.umd.js)
+  is stock Chart.js 4.5.0 (MIT, 208 KB) and
+  [`assets/js/trainium-frontier-charts.js`](../../assets/js/trainium-frontier-charts.js)
+  builds the charts from the article's own spec JSON and `data-bars` payloads.
+- Both are loaded for this post alone through the layout's `custom_js` hook and
+  a matching `custom_css` hook added to `_includes/head.html`.
+
+The only deliberate difference from the published figures is colour. Loka's
+plates are cobalt, teal and gold on ivory; this site has ink and paper:
+
+- The stylesheet's ten `--plate-*` tokens are redefined against `--ink` and
+  `--paper`, so the plates follow the site's light and dark palette. Loka's
+  separate dark-theme token block is dropped as redundant, and three colours
+  that bypassed the tokens (the two leaderboard rank badges) are mapped too.
+- The five optimization categories in the experiment-impact plate become five
+  ink tints, declared once as `--impact-*` and read by both the legend swatches
+  and the canvas bars so the two cannot drift.
+- In the charts, series separate by ink tint, fill and dash instead of hue: the
+  MoE-probe lines by dash and point style, the leaderboard's Loka entry by a
+  filled point against hollow ones.
+- Tints are mixed in JavaScript from the plate's resolved colours rather than
+  read from the custom properties, because an unregistered custom property
+  resolves to its token text, not to a colour a canvas can use.
+
+Everything else is dropped site chrome: the table of contents, the heading-anchor
+widgets and the trailing "Cite this work" widget, whose BibTeX duplicates the
+article's own Citation section. The jargon callout renders as a blockquote.
+
+Verified on 2026-12-12 with headless Chrome against the production build: all
+five canvases draw, the training-frontier budget and score selects switch views,
+the checkpoint slider updates its live description, the host-memory mode radios
+and the agent role tabs switch panels, and there are no console errors in either
+light or dark mode. The plates degrade to their tables and captions without
+JavaScript, as they do on the published page.
