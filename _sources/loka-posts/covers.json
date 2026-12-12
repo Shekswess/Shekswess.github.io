@@ -2,6 +2,13 @@
   "retrieved_on": "2026-12-08",
   "covers": [
     {
+      "post": "_posts/2026-12-10-four-hours-to-frontier.md",
+      "article": "https://techblog.loka.com/trainium-frontier-challenge/",
+      "image": "https://techblog.loka.com/optimized/blog/trainium-frontier-challenge.webp?v=359cf8ae8814f3c9",
+      "path": "/assets/images/loka-covers/trainium-frontier-challenge.webp",
+      "sha256": "6e0fbe3734566aa9466395803c53dfe68b5c7e823eaef676a23226042b8196a8"
+    },
+    {
       "post": "_posts/2026-11-24-when-are-nims-faster.md",
       "article": "https://techblog.loka.com/when-are-nims-faster/",
       "image": "https://techblog.loka.com/optimized/blog/when-are-nims-faster.webp?v=6964af9a47cc207b",

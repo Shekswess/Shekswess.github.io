@@ -135,6 +135,40 @@
           "sha256": "339b9aac48045c395225974ad52adb5e3ad38158963096c7adfcd3e9828c5e01"
         }
       ]
+    },
+    {
+      "url": "https://techblog.loka.com/trainium-frontier-challenge/",
+      "retrieved_on": "2026-12-12",
+      "snapshot": "trainium-frontier-challenge.html",
+      "snapshot_sha256": "ac122926a216a09496a0808a867dd1cd381e811ac45031f8cbcfcf24b9159537",
+      "post": "_posts/2026-12-10-four-hours-to-frontier.md",
+      "assets": [
+        {
+          "url": "https://techblog.loka.com/optimized/blog/trainium-frontier-challenge.webp?v=359cf8ae8814f3c9",
+          "path": "/assets/images/loka-covers/trainium-frontier-challenge.webp",
+          "sha256": "6e0fbe3734566aa9466395803c53dfe68b5c7e823eaef676a23226042b8196a8"
+        }
+      ],
+      "vendored": {
+        "note": "The published figures are imported with their own styles and scripts; see README.md.",
+        "stylesheet": {
+          "url": "https://techblog.loka.com/_astro/trainium-frontier-challenge.DZhZXfQq.css",
+          "path": "/assets/css/trainium-frontier.css"
+        },
+        "plate_scripts": {
+          "source": "inline module scripts on https://techblog.loka.com/trainium-frontier-challenge/",
+          "path": "/assets/js/trainium-frontier.js"
+        },
+        "chart_library": {
+          "url": "https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.js",
+          "path": "/assets/js/lib/chart.umd.js",
+          "sha256": "b7929ad4d5323b8244f85d79bba0b3d1495e66f79a2f0023be7f4de5ba4fbac8",
+          "license": "MIT"
+        },
+        "chart_init": {
+          "path": "/assets/js/trainium-frontier-charts.js"
+        }
+      }
     }
   ]
 }
