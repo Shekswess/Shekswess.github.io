@@ -1,0 +1,6 @@
+<p>{{ include.subtitle | escape }}</p>
+<p class="credit">
+  {{ page.source_authors | array_to_sentence_string | escape }}<br>
+  Originally published on the <a href="{{ page.source_url | escape }}">Loka Tech Blog <span aria-hidden="true">↗</span></a>
+</p>
+{% include post_cover.html %}

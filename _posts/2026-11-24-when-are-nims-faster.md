@@ -9,17 +9,14 @@ categories: ["AI", "AWS"]
 tags: ["Nextflow", "AWS", "Protein Design", "Benchmarking"]
 image: "/assets/images/loka-covers/when-are-nims-faster.webp"
 image_alt: "Two blue tracks carry folded protein ribbons. One track has several gold startup markers; the other has one."
+inline_cover: true
 canonical_url: "https://techblog.loka.com/when-are-nims-faster/"
 source_title: "When Are NIMs Faster?"
 source_url: "https://techblog.loka.com/when-are-nims-faster/"
 source_authors: ["Jelena Pejovic Simeunovic", "Patrícia Rocha", "Jorge Moura Sampaio", "Bojan Jakimovski"]
 ---
 
-_**Original Source of the blog post: [When Are NIMs Faster?](https://techblog.loka.com/when-are-nims-faster/)**_
-
-_**Blog was written with my colleagues from Loka: Jelena Pejovic Simeunovic, Patrícia Rocha & Jorge Moura Sampaio**_
-
-*What switching to NVIDIA NIMs changed in our timings, our costs and our designs*
+{% include loka_intro.html subtitle="What switching to NVIDIA NIMs changed in our timings, our costs and our designs" %}
 
 ## Abstract
 

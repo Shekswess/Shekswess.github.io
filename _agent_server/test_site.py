@@ -22,10 +22,12 @@ class Page(HTMLParser):
         self.structured_data = []
         self.text = []
         self.navigation_links = {}
-        self.navigation_icons = {}
         self.navigation = None
-        self.heading_icons = {}
-        self.heading_id = None
+        self.section = None
+        self.section_links = {}
+        self.section_icons = {}
+        self.post_links = []
+        self.covers = []
         self.in_main = False
         self.in_json_ld = False
         self.feed(source)
@@ -34,20 +36,25 @@ class Page(HTMLParser):
         attributes = dict(attrs)
         if tag in {"a", "link"}:
             self.links.append(attributes)
+            if "post-list-link" in attributes.get("class", "").split():
+                self.post_links.append(attributes["href"])
+            if tag == "a" and self.section:
+                self.section_links[self.section].append(attributes.get("href"))
             if tag == "a" and self.navigation:
                 self.navigation_links[self.navigation].append(attributes.get("href"))
         elif tag == "nav":
             self.navigation = attributes.get("aria-label") or attributes.get("aria-labelledby")
             if self.navigation:
                 self.navigation_links[self.navigation] = []
-                self.navigation_icons[self.navigation] = []
-        elif tag == "h2":
-            self.heading_id = attributes.get("id")
-        elif tag == "use":
-            if self.navigation:
-                self.navigation_icons[self.navigation].append(attributes.get("href"))
-            elif self.heading_id:
-                self.heading_icons[self.heading_id] = attributes.get("href")
+        elif tag == "section" and self.in_main:
+            self.section = attributes.get("id")
+            if self.section:
+                self.section_links[self.section] = []
+                self.section_icons[self.section] = []
+        elif tag == "use" and self.section:
+            self.section_icons[self.section].append(attributes.get("href"))
+        elif tag == "img" and "post-cover" in attributes.get("class", "").split():
+            self.covers.append(attributes)
         elif tag == "html":
             self.language = attributes.get("lang")
         elif tag == "meta":
@@ -65,8 +72,8 @@ class Page(HTMLParser):
             self.in_json_ld = False
         elif tag == "nav":
             self.navigation = None
-        elif tag == "h2":
-            self.heading_id = None
+        elif tag == "section":
+            self.section = None
 
     def handle_data(self, data):
         if self.in_main:
@@ -179,7 +186,7 @@ class GeneratedSiteTests(unittest.TestCase):
             self.assertEqual(urlsplit(entry["canonical_url"]).scheme, "https")
         for collection, page_path in (
             ("posts", "archive.html"),
-            ("projects", "index.html"),
+            ("projects", "projects.html"),
             ("talks", "talks.html"),
             ("papers", "papers.html"),
         ):
@@ -192,7 +199,7 @@ class GeneratedSiteTests(unittest.TestCase):
                     self.assertIn(url, hrefs)
 
     def test_public_information_pages_are_linked_and_substantive(self):
-        hrefs = self.home.navigation_links["Main navigation"]
+        hrefs = self.home.navigation_links["Main navigation"] + self.home.navigation_links["Site information"]
         profiles = self.home.navigation_links["profiles-heading"]
         for route, filename in (
             ("/about.html", "about.html"),
@@ -214,39 +221,71 @@ class GeneratedSiteTests(unittest.TestCase):
         contact_text = " ".join(" ".join(self.page("contact/index.html").text).split())
         self.assertGreaterEqual(len(contact_text), 500)
 
-    def test_main_navigation_link_order(self):
-        navigation = self.home.navigation_links["Main navigation"]
-        self.assertEqual(navigation, ["/about.html", "/archive.html", "/privacy/", "/api/"])
-        self.assertIn("https://github.com/Shekswess", self.home.navigation_links["profiles-heading"])
-
-    def test_profile_footer_has_icons_on_all_layouts(self):
-        footer = "profiles-heading"
-        sprite = "/assets/icons/profiles.svg"
-        symbols = ET.parse(SITE / sprite.lstrip("/")).getroot()
-        expected_icons = ["linkedin", "x", "github", "huggingface", "researchgate", "medium", "email"]
-        self.assertEqual([symbol.attrib["id"] for symbol in symbols], expected_icons)
-        links = self.home.navigation_links[footer]
-        self.assertEqual(len(links), len(expected_icons))
+    def test_navigation_and_recent_posts(self) -> None:
         catalog = json.loads((SITE / "api/catalog.json").read_bytes())
-        post = urlsplit(catalog["posts"][0]["url"]).path.lstrip("/")
-        for filename in ("index.html", "archive.html", "about.html", post):
+        posts = [urlsplit(post["url"]).path for post in catalog["posts"]]
+        self.assertEqual(self.home.post_links, posts[:3])
+        self.assertEqual(self.page("archive.html").post_links, posts)
+        for filename in ("index.html", "archive.html", "about.html", posts[0].lstrip("/")):
+            with self.subTest(filename=filename):
+                nav = self.page(filename).navigation_links
+                self.assertEqual(nav["Main navigation"], ["/", "/archive.html", "/about.html"])
+                self.assertEqual(
+                    nav["Site information"],
+                    ["https://github.com/Shekswess", "/contact/", "/privacy/", "/api/", "/feed.xml"],
+                )
+
+    def test_homepage_groups_background_then_three_recent_entries_per_collection(self) -> None:
+        self.assertEqual(
+            list(self.home.section_links),
+            ["about", "research-interests", "posts", "talks", "open-source-projects", "papers", "profiles"],
+        )
+        catalog = json.loads((SITE / "api/catalog.json").read_bytes())
+        for section, key, archive in (
+            ("posts", "posts", "/archive.html"),
+            ("talks", "talks", "/talks.html"),
+            ("open-source-projects", "projects", "/projects.html"),
+            ("papers", "papers", "/papers.html"),
+        ):
+            with self.subTest(section=section):
+                urls = [entry["url"] for entry in catalog[key][:3]]
+                if key == "posts":
+                    urls = [urlsplit(url).path for url in urls]
+                self.assertEqual(self.home.section_links[section], [archive, *urls])
+
+    def test_homepage_section_and_profile_icons(self) -> None:
+        expected = {
+            "about": ["background"],
+            "research-interests": ["flask"],
+            "posts": ["document"],
+            "talks": ["microphone"],
+            "open-source-projects": ["code"],
+            "papers": ["papers"],
+            "profiles": ["linkedin", "x", "github", "huggingface", "researchgate", "medium", "email"],
+        }
+        for section, icons in expected.items():
+            sprite = "profiles" if section == "profiles" else "sections"
+            path = f"assets/icons/{sprite}.svg"
+            symbols = {symbol.attrib["id"] for symbol in ET.parse(SITE / path).getroot()}
+            with self.subTest(section=section):
+                self.assertTrue(set(icons) <= symbols)
+                self.assertEqual(self.home.section_icons[section], [f"/{path}#{icon}" for icon in icons])
+        profiles = self.home.navigation_links["profiles-heading"]
+        self.assertEqual(
+            [urlsplit(url).hostname for url in profiles],
+            ["www.linkedin.com", "x.com", "github.com", "huggingface.co", "www.researchgate.net", "medium.com", None],
+        )
+        self.assertTrue(profiles[-1].startswith("mailto:"))
+
+    def test_inline_article_covers_and_attribution(self) -> None:
+        for filename, author in (
+            ("four-hours-to-frontier.html", "Tiago Gonçalves"),
+            ("when-are-nims-faster.html", "Jelena Pejovic Simeunovic"),
+        ):
             with self.subTest(filename=filename):
                 page = self.page(filename)
-                self.assertEqual(page.navigation_links[footer], links)
-                self.assertEqual(page.navigation_icons[footer], [f"{sprite}#{icon}" for icon in expected_icons])
-
-    def test_home_sections_have_heading_icons(self):
-        sprite = "/assets/icons/sections.svg"
-        expected_icons = {
-            "posts": "document",
-            "research-interests": "flask",
-            "open-source-projects": "code",
-            "talks": "microphone",
-            "papers": "papers",
-        }
-        symbols = ET.parse(SITE / sprite.lstrip("/")).getroot()
-        self.assertEqual({symbol.attrib["id"] for symbol in symbols}, set(expected_icons.values()))
-        self.assertEqual(
-            self.home.heading_icons,
-            {heading: f"{sprite}#{icon}" for heading, icon in expected_icons.items()},
-        )
+                cover, = page.covers
+                self.assertTrue(cover["alt"])
+                self.assertTrue((SITE / cover["src"].lstrip("/")).is_file())
+                self.assertIn(author, " ".join(page.text))
+                self.assertIn(page.link("canonical"), {link.get("href") for link in page.links if "rel" not in link})

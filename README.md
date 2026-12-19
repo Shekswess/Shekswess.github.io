@@ -43,6 +43,15 @@ Point a Streamable HTTP MCP client at `http://127.0.0.1:8000/api/mcp`. The manif
 
 For a public deployment, use a domain you control and a host or reverse proxy that can run ASGI. Build Jekyll with that domain as `url`, set `BLOG_ORIGIN` to the same HTTPS origin, and preserve the original `Host` header and the `Accept` and `Vary` headers through the proxy. Update the privacy page with the hosting provider. GitHub controls `shekswess.github.io`; adding this service does not change that hostname’s behavior. Publish to the MCP Registry only after the endpoint is public and you have verified the GitHub namespace.
 
+## Typography
+
+The site serves Latin WOFF2 files from `assets/fonts/` with their original licenses.
+The files match Panta Rhei Labs and come from the following Fontsource packages.
+
+- Inter variable weight from `@fontsource-variable/inter@5.3.1`
+- Source Serif 4 standard variable from `@fontsource-variable/source-serif-4@5.3.2`
+- IBM Plex Mono regular from `@fontsource/ibm-plex-mono@5.3.2`
+
 ## License
 
 This work is published under the [MIT License](LICENSE).

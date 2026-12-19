@@ -5,47 +5,36 @@
     <a class="skip-link" href="#content">Skip to content</a>
     <div class="site-sheet">
       <header class="site-masthead">
-        <a class="site-brand" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>
-          <img src="{{ '/logo.png' | relative_url }}" alt="" width="26" height="26">
-          {{ site.title | escape }}
+        <a class="site-brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title | escape }} home">
+          <img src="{{ '/logo.png' | relative_url }}" alt="" width="32" height="32">
         </a>
         <nav class="site-nav" aria-label="Main navigation">
-          <a href="{{ '/about.html' | relative_url }}">About</a>
+          <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
           <a href="{{ '/archive.html' | relative_url }}"{% if page.url == '/archive.html' %} aria-current="page"{% endif %}>Archive</a>
-          <a href="{{ '/privacy/' | relative_url }}">Privacy</a>
-          <a href="{{ '/api/' | relative_url }}">API</a>
-          <button class="theme-toggle" type="button" hidden>
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-              <path class="theme-icon-moon" d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/>
-              <g class="theme-icon-sun">
-                <circle cx="12" cy="12" r="4"/>
-                <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
-              </g>
-            </svg>
-          </button>
+          <a href="{{ '/about.html' | relative_url }}"{% if page.url == '/about.html' %} aria-current="page"{% endif %}>About</a>
         </nav>
+        <button class="theme-toggle" type="button" hidden>
+          <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path class="theme-icon-moon" d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/>
+            <g class="theme-icon-sun">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+            </g>
+          </svg>
+        </button>
       </header>
       <main id="content" class="page-content" tabindex="-1">
         {{ content }}
       </main>
-      <footer id="profiles" class="site-footer">
-        <h2 id="profiles-heading">Profiles</h2>
-        <nav aria-labelledby="profiles-heading">
-          {% assign profile_icons = '/assets/icons/profiles.svg' | relative_url %}
-          {% for profile in site.data.profiles %}
-            <a href="{{ profile.url | escape }}">
-              <svg class="profile-icon" aria-hidden="true" focusable="false" width="13" height="13" fill="currentColor">
-                <use href="{{ profile_icons }}#{{ profile.icon }}"></use>
-              </svg>
-              {{ profile.title | escape }}
-            </a>
-          {% endfor %}
-          <a href="mailto:{{ site.email | escape }}">
-            <svg class="profile-icon" aria-hidden="true" focusable="false" width="13" height="13" fill="currentColor">
-              <use href="{{ profile_icons }}#email"></use>
-            </svg>
-            Email
-          </a>
+      <footer class="site-footer">
+        <span>© {{ site.time | date: '%Y' }} {{ site.title | escape }}</span>
+        <nav aria-label="Site information">
+          {% assign github = site.data.profiles | where: 'title', 'GitHub' | first %}
+          <a href="{{ github.url | escape }}">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="{{ '/contact/' | relative_url }}">Contact</a>
+          <a href="{{ '/privacy/' | relative_url }}">Privacy</a>
+          <a href="{{ '/api/' | relative_url }}">API</a>
+          <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
         </nav>
       </footer>
     </div>
@@ -60,5 +49,5 @@
       {% endfor %}
     {% endif %}
   </body>
-  
+
 </html>

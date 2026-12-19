@@ -7,24 +7,21 @@ sitemap: false
 {{ site.description }}
 
 {% assign about = site.data.menu.entries | where: 'title', 'about' | first -%}
-## About
+## Background
 
 {% for item in about.entries -%}
 - {{ item.title | strip_html }}
 {% endfor %}
-{% assign post_section = site.data.menu.entries | where: 'title', 'posts' | first -%}
-## Posts
-
-{% for post in site.posts limit: post_section.post_list.limit -%}
-- [{{ post.title | strip }}]({{ post.url | absolute_url }})
-{% endfor -%}
-- [All posts]({{ '/archive.html' | absolute_url }})
-
-{% assign sections = 'research interests,open-source projects,talks,papers' | split: ',' -%}
+{% assign sections = 'research interests,posts,talks,open-source projects,papers' | split: ',' -%}
 {% for title in sections -%}
 {% assign section = site.data.menu.entries | where: 'title', title | first -%}
 ## {{ section.title | capitalize }}
 
+{% if section.post_list -%}
+{% for post in site.posts limit: section.post_list.limit -%}
+- [{{ post.title | strip }}]({{ post.url | absolute_url }})
+{% endfor -%}
+{% else -%}
 {% for item in section.entries limit: section.limit -%}
 {% if item.url -%}
 - [{{ item.title }}]({{ item.url }})
@@ -32,8 +29,9 @@ sitemap: false
 - {{ item.title }}
 {% endif -%}
 {% endfor -%}
+{% endif -%}
 {% if section.all_url -%}
-- [All {{ section.title }}]({{ section.all_url | absolute_url }})
+- [All {{ section.archive_label | default: section.title }}]({{ section.all_url | absolute_url }})
 {% endif %}
 {% endfor -%}
 ## Site information

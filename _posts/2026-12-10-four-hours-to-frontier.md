@@ -9,6 +9,7 @@ categories: ["AI", "AWS"]
 tags: ["AWS Trainium", "AWS Neuron", "NKI", "LLM Training", "Competition"]
 image: "/assets/images/loka-covers/trainium-frontier-challenge.webp"
 image_alt: "Dozens of blue and teal validation BPB traces fan out from a cobalt Trainium2 chip across ivory paper. A gold bead marks the lowest staircase."
+inline_cover: true
 canonical_url: "https://techblog.loka.com/trainium-frontier-challenge/"
 source_title: "Four Hours to Frontier"
 source_url: "https://techblog.loka.com/trainium-frontier-challenge/"
@@ -17,11 +18,7 @@ custom_css: ["trainium-frontier"]
 custom_js: ["lib/chart.umd", "trainium-frontier", "trainium-frontier-charts"]
 ---
 
-_**Original Source of the blog post: [Four Hours to Frontier](https://techblog.loka.com/trainium-frontier-challenge/)**_
-
-_**Blog was written with my colleague from Loka: Tiago Gonçalves**_
-
-*AWS Trainium Frontier Competition*
+{% include loka_intro.html subtitle="AWS Trainium Frontier Competition" %}
 
 ## Abstract
 

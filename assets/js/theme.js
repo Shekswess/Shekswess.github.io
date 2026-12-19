@@ -27,6 +27,7 @@
       button.dataset.nextAppearance = next;
       button.setAttribute("aria-label", label);
       button.title = label;
+      document.dispatchEvent(new Event("appearancechange"));
     }
 
     button.addEventListener("click", () => {
