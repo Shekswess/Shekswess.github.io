@@ -1,0 +1,3 @@
+{% if page.image and page.image_alt %}
+  <img class="post-cover" src="{{ page.image | relative_url | escape }}" alt="{{ page.image_alt | escape }}" width="1600" height="900" decoding="async">
+{% endif %}

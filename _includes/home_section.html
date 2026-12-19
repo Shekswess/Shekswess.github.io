@@ -1,0 +1,20 @@
+{% assign section = site.data.menu.entries | where: 'title', include.name | first %}
+{% assign section_id = section.title | slugify %}
+<section id="{{ section_id }}" aria-labelledby="{{ section_id }}-heading">
+  <header class="section-heading">
+    <h2 id="{{ section_id }}-heading">
+      <svg class="section-icon" width="28" height="28" aria-hidden="true">
+        <use href="{{ '/assets/icons/sections.svg' | relative_url }}#{{ section.icon }}"></use>
+      </svg>
+      {{ section.label | default: section.title | capitalize }}
+    </h2>
+    {% if section.all_url %}
+      <a class="all-link" href="{{ section.all_url | relative_url }}">All <span class="collection-name">{{ section.archive_label | default: section.title }}</span> <span aria-hidden="true">→</span></a>
+    {% endif %}
+  </header>
+  {% if section.post_list %}
+    {% include post_list.html category=section.post_list.category limit=section.post_list.limit %}
+  {% else %}
+    {% include menu_item.html collection=section.entries limit=section.limit %}
+  {% endif %}
+</section>

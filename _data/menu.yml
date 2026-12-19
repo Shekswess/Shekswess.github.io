@@ -1,8 +1,11 @@
 # For documentation on this file, see:
 # https://github.com/riggraz/no-style-please#customize-the-menu
 
+# Keep project, talk and paper entries newest first for the homepage previews.
 entries:
   - title: about
+    icon: background
+    label: Background
     entries:
       - title: MSc in Dedicated Computer Systems @ <a href="https://www.ukim.edu.mk/">Ss. Cyril and Methodius University, FEEIT</a>
       - title: Machine Learning & Applied Research Lead @ <a href="https://www.loka.com/">Loka</a>
@@ -12,7 +15,7 @@ entries:
   - title: posts
     icon: document
     post_list:
-      limit: 7
+      limit: 3
     all_url: /archive.html
 
   - title: research interests
@@ -26,6 +29,9 @@ entries:
 
   - title: open-source projects
     icon: code
+    limit: 3
+    all_url: /projects.html
+    archive_label: projects
     entries:
       - title: "Tiny Think"
         url: https://github.com/Shekswess/tiny-think
@@ -36,7 +42,7 @@ entries:
 
   - title: talks
     icon: microphone
-    limit: 5
+    limit: 3
     all_url: /talks.html
     entries:
       - title: "Teaching an Open Model to Do Science"
@@ -60,7 +66,7 @@ entries:
 
   - title: papers
     icon: papers
-    limit: 5
+    limit: 3
     all_url: /papers.html
     entries:
       - title: "Rethinking Scale in Language Modelling: Evaluating Small and Large Models in Retrieval-Augmented Generation"

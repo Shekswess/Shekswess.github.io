@@ -29,6 +29,16 @@
 	var PAPER = rgb(style.backgroundColor);
 	var FAMILY = style.fontFamily;
 
+	// Canvas pixels do not inherit theme changes. All series use neutral tints,
+	// so inverting them preserves active legend selections and point focus.
+	var originalInk = style.color;
+	document.addEventListener('appearancechange', function () {
+		var filter = style.color === originalInk ? '' : 'invert(1)';
+		document.querySelectorAll('canvas[data-chart-init]').forEach(function (canvas) {
+			canvas.style.filter = filter;
+		});
+	});
+
 	// Mix `pct` percent ink into paper, matching the stylesheet's color-mix().
 	function tint(pct, alpha) {
 		var f = pct / 100;

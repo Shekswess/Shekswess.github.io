@@ -1,55 +1,39 @@
 ---
 layout: default
 ---
-{% assign about = site.data.menu.entries | where: 'title', 'about' | first %}
 <header class="home-hero">
-  <div class="profile-identity">
-    <img class="profile-portrait" src="https://avatars.githubusercontent.com/u/72557383?v=4" alt="Portrait of {{ site.title | escape }}" width="64" height="64">
-    <div>
-      <h1 class="home-title">{{ site.title | escape }}</h1>
-      {% if site.theme_config.show_description and site.description %}
-        <p class="home-description">{{ site.description }}</p>
-      {% endif %}
-    </div>
+  <h1>{{ site.title | escape }}</h1>
+  <div class="portrait">
+    <img src="{{ page.image | escape }}" alt="Portrait of {{ site.title | escape }}" width="460" height="460">
   </div>
-  {% if about %}
-    <section class="profile-panel" aria-labelledby="about">
-      <h2 id="about">{{ about.title }}</h2>
-      {% include menu_item.html collection=about.entries %}
-    </section>
-  {% endif %}
 </header>
 
-{% assign section_icons = '/assets/icons/sections.svg' | relative_url %}
-<div class="home-grid">
-  {% for section in site.data.menu.entries %}
-    {% unless section.title == 'about' %}
-      {% assign section_id = section.title | slugify %}
-      <section class="home-panel{% if section.post_list %} home-panel-posts{% elsif section_id == 'research-interests' %} home-panel-interests{% elsif section.limit %} home-panel-preview{% endif %}" aria-labelledby="{{ section_id }}">
-        <header class="panel-heading">
-          <h2 id="{{ section_id }}">
-            {% if section.icon %}
-              <svg class="panel-icon" aria-hidden="true" focusable="false" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <use href="{{ section_icons }}#{{ section.icon }}"></use>
-              </svg>
-            {% endif %}
-            {{ section.title }}
-          </h2>
-          {% if section.all_url %}
-            <a class="panel-heading-action" href="{{ section.all_url | relative_url }}">All {{ section.title }} <span aria-hidden="true">→</span></a>
-          {% endif %}
-        </header>
-        {% if section.post_list %}
-          {%- include post_list.html
-            category=section.post_list.category
-            limit=section.post_list.limit
-          -%}
-        {% elsif section.entries %}
-          {% include menu_item.html collection=section.entries limit=section.limit %}
-        {% endif %}
-      </section>
-    {% endunless %}
-  {% endfor %}
+<div class="home-grid home-overview">
+  {% include home_section.html name="about" %}
+  {% include home_section.html name="research interests" %}
 </div>
+<div class="home-grid home-work">
+  {% include home_section.html name="posts" %}
+  {% include home_section.html name="talks" %}
+  {% include home_section.html name="open-source projects" %}
+  {% include home_section.html name="papers" %}
+</div>
+
+<section id="profiles" aria-labelledby="profiles-heading">
+  <h2 id="profiles-heading">Profiles</h2>
+  <nav aria-labelledby="profiles-heading">
+    {% assign profile_icons = '/assets/icons/profiles.svg' | relative_url %}
+    {% for profile in site.data.profiles %}
+      <a href="{{ profile.url | escape }}">
+        <svg width="18" height="18" aria-hidden="true" fill="currentColor"><use href="{{ profile_icons }}#{{ profile.icon }}"></use></svg>
+        {{ profile.title | escape }}
+      </a>
+    {% endfor %}
+    <a href="mailto:{{ site.email | escape }}">
+      <svg width="18" height="18" aria-hidden="true" fill="currentColor"><use href="{{ profile_icons }}#email"></use></svg>
+      Email
+    </a>
+  </nav>
+</section>
 
 {{ content }}

@@ -14,10 +14,8 @@ layout: default
       <h1>{{ page.title | escape }}</h1>
     {% endunless %}
   </header>
-  {% unless page.hide_post_header %}
-    {% if page.image and page.image_alt %}
-      <img class="post-cover" src="{{ page.image | relative_url | escape }}" alt="{{ page.image_alt | escape }}" width="1600" height="900" decoding="async">
-    {% endif %}
+  {% unless page.hide_post_header or page.inline_cover %}
+    {% include post_cover.html %}
   {% endunless %}
 
   <div class="post-content">
